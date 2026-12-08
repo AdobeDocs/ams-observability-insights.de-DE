@@ -14,10 +14,10 @@ Willkommen bei SQL. In diesem Tutorial schreiben Sie Ihre ersten Abfragen, steue
 ### Voraussetzungen
 
 - Sie benötigen Zugriff auf Observability Insights und mindestens einen Kunden-Mandanten, der Traces oder Metriken sendet.
-- Wählen Sie diesen **Kunden** im Mandantenumschalter aus. SQL wird nicht ausgeführt, während **Alle Konten** ausgewählt ist.
-- Öffnen Sie **Erkunden** und wechseln Sie zur Registerkarte **SQL**. Verwenden **Ausführen** (⌘/Strg + Eingabetaste) nach jeder Abfrage.
+- Select hat diesen **Kunden** im Mandantenumschalter gefunden. SQL wird nicht ausgeführt, während **Alle Konten** ausgewählt sind.
+- Öffnen Sie **Erkunden** und wechseln Sie zur Registerkarte **SQL**. Verwenden Sie **Ausführen** (⌘/Strg + Eingabetaste) nach jeder Abfrage.
 
-### Abfragen von Ereignissen mit `SELECT`, `FROM` und `LIMIT`
+### Ereignisse mit `SELECT`, `FROM` und `LIMIT` abfragen
 
 Jede Abfrage benötigt zwei Klauseln: `SELECT` sagt, was zurückgegeben werden soll, und `FROM` sagt, welche Entität gelesen werden soll. Mit eingehenden Anfragen beginnen:
 
@@ -31,7 +31,7 @@ Dies ist eine **Ereignisabfrage**. Jede Zeile ist eine Anfrage. Ohne `LIMIT` erh
 SELECT timestamp, service, name, duration FROM Transaction LIMIT 10
 ```
 
-Die Zeilen werden nach der ersten Spalte in absteigender Reihenfolge sortiert. Wenn Sie also zuerst `timestamp`, erhalten Sie die neuesten Anfragen am Anfang.
+Die Zeilen werden nach der ersten Spalte in absteigender Reihenfolge sortiert. Wenn Sie also `timestamp` zuerst einfügen, erhalten Sie die neuesten Anfragen am Anfang.
 
 >[!NOTE]
 >
@@ -39,7 +39,7 @@ Die Zeilen werden nach der ersten Spalte in absteigender Reihenfolge sortiert. W
 
 ### Daten aggregieren
 
-Die meisten Dashboards zeigen keine einzelnen Ereignisse an. Sie fassen sie zusammen. Ersetzen Sie die Attribute durch eine **Aggregator-Funktion**:
+Die meisten Dashboards zeigen keine einzelnen Ereignisse an. Sie fassen sie zusammen. Ersetzen Sie die Attribute durch eine **Aggregatorfunktion**:
 
 ```sql
 SELECT count(*) FROM Transaction
@@ -69,11 +69,11 @@ SELECT count(*) AS requests, average(duration) AS avgMs, max(duration) AS maxMs 
 
 >[!TIP]
 >
-> Aliase werden zu Spaltenüberschriften und Legendenbeschriftungen, auf die Sie in `ORDER BY` verweisen. Gewöhnen Sie sich an, jedes Aggregat zu benennen.
+> Aliase werden zu Spaltenüberschriften und Legendenbeschriftungen und werden in `ORDER BY` referenziert. Gewöhnen Sie sich an, jedes Aggregat zu benennen.
 
 ### Zeitfenster festlegen
 
-Standardmäßig umfasst eine Abfrage die **letzte Stunde**. Verwenden Sie `SINCE`, um weiter zurückzublicken:
+Standardmäßig deckt eine Abfrage die **letzte Stunde** ab. Verwenden Sie `SINCE`, um weiter zurückzublicken:
 
 ```sql
 SELECT count(*) AS requests FROM Transaction SINCE 1 day ago
@@ -89,9 +89,9 @@ Einheiten können `second`, `minute`, `hour`, `day` oder `week` sein. Das Fenste
 
 > **Wichtig**
 >
-> In **Erkunden** und **Dashboards** steuert die **Zeitauswahl** oben auf der Seite das Fenster und überschreibt `SINCE`/`UNTIL`. Um einen anderen Punkt anzuzeigen, ändern Sie die Auswahl. Der Rest dieses Handbuchs lässt `SINCE` aus diesem Grund aus Dashboard-Abfragen aus.
+> In **Erkunden** und in **Dashboards** steuert die **Zeitauswahl** oben auf der Seite das Fenster und überschreibt `SINCE`/`UNTIL`. Um einen anderen Punkt anzuzeigen, ändern Sie die Auswahl. Der Rest dieses Handbuchs lässt `SINCE` aus diesem Grund von Dashboard-Abfragen aus.
 
-### Trends mit `TIMESERIES` grafisch darstellen
+### Trends mit `TIMESERIES` darstellen
 
 Fügen Sie `TIMESERIES` hinzu, um eine einzelne Zahl im Laufe der Zeit in eine Zeile umzuwandeln:
 
@@ -99,15 +99,15 @@ Fügen Sie `TIMESERIES` hinzu, um eine einzelne Zahl im Laufe der Zeit in eine Z
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
 ```
 
-`AUTO` wählt eine Bucket-Größe aus, sodass das Diagramm etwa 120 Punkte aufweist (2 Minuten für ein 1-Stunden-Fenster, 15 Minuten für 24 Stunden). Sie können den Bucket auch explizit festlegen:
+`AUTO` wählt eine Bucket-Größe aus, damit das Diagramm etwa 120 Punkte hat (2 Minuten für ein 1-Stunden-Fenster, 15 Minuten für 24 Stunden). Sie können den Bucket auch explizit festlegen:
 
 ```sql
 SELECT average(duration) AS avgMs FROM Transaction TIMESERIES 5 minutes
 ```
 
-### Mit `WHERE` filtern
+### Filtern mit `WHERE`
 
-`WHERE` behält nur die Zeilen, die Ihnen wichtig sind. Nur fehlgeschlagene Anfragen zählen:
+`WHERE` speichert nur die Zeilen, die Ihnen wichtig sind. Nur fehlgeschlagene Anfragen zählen:
 
 ```sql
 SELECT count(*) AS errors FROM Transaction WHERE status = 'Error'
@@ -119,7 +119,7 @@ Bedingungen mit `AND`, `OR` und Klammern kombinieren:
 SELECT count(*) AS slowOrFailed FROM Transaction WHERE service = 'checkout' AND (status = 'Error' OR duration > 2000)
 ```
 
-Verwenden Sie `LIKE` mit `%` für Teilübereinstimmungen:
+`LIKE` mit `%` für Teilübereinstimmungen verwenden:
 
 ```sql
 SELECT count(*) AS contentRequests FROM Transaction WHERE urlPath LIKE '/content/%'
@@ -127,11 +127,11 @@ SELECT count(*) AS contentRequests FROM Transaction WHERE urlPath LIKE '/content
 
 >[!NOTE]
 >
-> Bei Zeichenfolgenwerten wird zwischen Groß- und Kleinschreibung unterschieden und einfache Anführungszeichen verwendet: `'Error'`, nicht `"Error"` oder `'error'`. Ersetzen Sie `checkout` durch einen Dienst Ihres Mandanten. Im nächsten Schritt erfahren Sie, wie Sie sie auflisten.
+> Bei Zeichenfolgenwerten wird zwischen Groß- und Kleinschreibung unterschieden und einfache Anführungszeichen verwendet: `'Error'`, nicht `"Error"` oder `'error'`. `checkout` durch einen Dienst Ihres Mandanten ersetzen. Im nächsten Schritt erfahren Sie, wie Sie sie auflisten.
 
-### Mit `FACET` gruppieren
+### Gruppieren mit `FACET`
 
-`FACET` gruppiert Ergebnisse, wie die `GROUP BY` von SQL. Listen Sie Ihre Services auf und geben Sie an, wie ausgelastet jeder ist:
+`FACET` Gruppiert Ergebnisse, wie die `GROUP BY` von SQL. Listen Sie Ihre Services auf und geben Sie an, wie ausgelastet jeder ist:
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET service
@@ -149,14 +149,14 @@ Kombinieren Sie `FACET` und `TIMESERIES`, um eine Zeile pro Gruppe zu erhalten:
 SELECT count(*) AS requests FROM Transaction FACET service TIMESERIES AUTO LIMIT 5
 ```
 
-Hier hält `LIMIT 5` die fünf meistbeschäftigten Serien.
+Hier behält `LIMIT 5` die fünf meistbeschäftigten Serien bei.
 
 ### Speichern der Abfrage in einem Dashboard
 
-1. Öffnen Sie **Dashboards → Dashboard erstellen → ein benutzerdefiniertes Dashboard erstellen** und nennen Sie es _Mein erstes Dashboard_.
+1. Öffnen Sie **Dashboards → Erstellen eines Dashboards → Erstellen Sie ein benutzerdefiniertes Dashboard** und nennen Sie es _Mein erstes Dashboard_.
 2. Klicken Sie auf **Widget hinzufügen**, wählen Sie **Einzelabfrage** aus und wechseln Sie zum Umschalter **SQL**.
 3. Fügen Sie die Abfrage aus Schritt 6.7 ein und klicken Sie auf **Abfrage ausführen**.
 4. Legen Sie **Titel** auf _Anfragen nach Service_ fest und wählen Sie den Diagrammtyp **Linie** aus.
-5. Klicken Sie **Widget speichern** und dann **Speichern** in der oberen Leiste.
+5. Klicken Sie auf **Widget speichern** und dann in der oberen Leiste auf **Speichern**.
 
 Sie haben Ihr erstes Dashboard erstellt.
