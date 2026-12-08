@@ -40,7 +40,7 @@ ht-degree: 4%
 |                 | [13. Fehlerbehebung](#13-troubleshooting) | Jede Fehlermeldung, was sie bedeutet und wie sie behoben werden kann |
 |                 | [14. Anhang](#14-appendix) | Beschränkungen, Dateiformat exportieren, einseitige Schnellübersicht |
 
-# Erste Schritte
+&#x200B;# Erste Schritte
 
 ## &#x200B;1. Erste Schritte mit SQL: die Sprache Ihrer Telemetrie
 
@@ -69,7 +69,7 @@ SQL unterstützt sowohl **Ereignisabfragen**, die einzelne Anfragezeilen zurück
 
 ### Was Sie abfragen können
 
-SQL kann vier Datenfamilien abfragen. Die vollständige Liste finden Sie im Datenwörterbuch [](#5-data-dictionary).
+SQL kann vier Datenfamilien abfragen. Die vollständige Liste finden Sie im Datenwörterbuch [&#128279;](#5-data-dictionary).
 
 | Familie | Entitäten | Typische Fragen |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
@@ -121,7 +121,7 @@ Im Folgenden finden Sie die SQL-Regeln:
 | **Erforderliche Klauseln** | `SELECT` und `FROM` sind erforderlich. Jede andere Klausel ist optional. Sie können mit Folgendem beginnen: `FROM Transaction SELECT count(*)` ist auch gültig. |
 | **Klauselreihenfolge** | Klauseln nach `FROM` können in beliebiger Reihenfolge angezeigt werden. Jede Klausel darf nur einmal angezeigt werden. |
 | **Abfragengröße** | Eine Abfrage muss 4 KB oder weniger betragen. |
-| **Groß-/Kleinschreibung** | Bei Schlüsselwörtern, Funktionsnamen, Entitätsnamen und Attributnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden **1}.** Bei Zeichenfolgenwerten **wird zwischen Groß- und Kleinschreibung unterschieden (`'Error'` ≠ `'error'`).** |
+| **Groß-/Kleinschreibung** | Bei Schlüsselwörtern, Funktionsnamen, Entitätsnamen und Attributnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden **1&rbrace;.** Bei Zeichenfolgenwerten **wird zwischen Groß- und Kleinschreibung unterschieden (`'Error'` ≠ `'error'`).** |
 | **Zeichenfolgen** | Einfache Anführungszeichen verwenden: `WHERE status = 'Error'`. Um ein Zitat einzuschließen, verdoppeln Sie es: `'O''Brien'`. Doppelte Anführungszeichen werden nicht akzeptiert. |
 | **Literale** | Zeichenfolgen, Zahlen (einschließlich negativ und dezimal), `TRUE`, `FALSE`, `NULL`. |
 | **Attributnamen** | Namen können Buchstaben, Ziffern, `_` und `.` enthalten (z. B. `http.statusCode`). Es sind keine Backticks erforderlich. |
@@ -505,7 +505,7 @@ Eine Formel kombiniert 2-6 benannte SQL-Abfragen arithmetisch, z. B. `(errors / 
 
 [↑ Nach oben](#top)
 
-# Referenz
+&#x200B;# Referenz
 
 ## &#x200B;4. SQL-Referenz
 
@@ -1194,7 +1194,7 @@ Jede kuratierte Entität umschließt eine OpenTelemetry-Metrik mit dem richtigen
 
 [↑ Nach oben](#top)
 
-# Tutorials
+&#x200B;# Tutorials
 
 ## &#x200B;6. Tutorial 1: Erste Abfragen
 
@@ -1828,7 +1828,7 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET host ORDER BY p95 
 
 [↑ Nach oben](#top)
 
-# Beispiele
+&#x200B;# Beispiele
 
 ## &#x200B;10. Cookbook abfragen
 
@@ -3385,7 +3385,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 
 [↑ Nach oben](#top)
 
-# operieren
+&#x200B;# operieren
 
 ## &#x200B;12. Leistung
 
