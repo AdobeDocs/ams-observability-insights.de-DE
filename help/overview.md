@@ -80,7 +80,7 @@ Adobe überwacht die AEM-**Autoren-** und **Veröffentlichungs-**-Ebenen mit dem
 Ihr Observability Insights-Konto ist mit einem einzigen Adobe-Masterkonto verknüpft und kann Daten von mehreren Programmen empfangen, darunter:
 
 - Eine APM-Anwendung für die **Autoren-**-Ebene pro AEM Managed Services-Umgebung
-- Eine APM-Anwendung für die Veröffentlichungsebene **1} pro AEM Managed Services-Umgebung**
+- Eine APM-Anwendung für die Veröffentlichungsebene **1&rbrace; pro AEM Managed Services-Umgebung**
 
 Jede Anwendung verfügt über einen eigenen Lizenzschlüssel. Alle Topologien in Ihrem Managed Services-Vertragsbericht in einem Observability Insights-Konto zusammengefasst. APM- und Infrastrukturmetriken und -ereignisse werden für bis zu **30 Tage** aufbewahrt.
 
