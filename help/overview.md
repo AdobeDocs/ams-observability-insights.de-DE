@@ -12,7 +12,7 @@ feature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: e0cc17c9d725cad021ba99da4332bca176eae6db
+source-git-commit: cad98d9f9730d57443e35b7fe1ef10cea58aabe8
 workflow-type: tm+mt
 source-wordcount: '741'
 ht-degree: 0%
@@ -22,11 +22,11 @@ ht-degree: 0%
 
 **Observability Insights** bietet Einblicke in die Anwendungsleistung, den Zustand der Infrastruktur und das Verhalten von Services in AEM Managed Services, ohne dass eine separate Überwachungsplattform erforderlich ist.
 
-Wenn Sie für die Zuverlässigkeit von Services, die Reaktion auf Vorfälle oder Leistungsanalysen verantwortlich sind, hilft **Observability Insights** Ihnen, schnell von Symptomen zu Beweisen zu wechseln. Sie kombiniert Anwendungstelemetrie und Statussignale auf Host-Ebene, damit Kundenteams und Adobe Probleme aus einer gemeinsamen betrieblichen Sicht untersuchen können.
+Wenn Sie für die Zuverlässigkeit von Services, die Reaktion auf Vorfälle oder die Leistungsanalyse verantwortlich sind, hilft Ihnen **Observability Insights**, schnell von Symptomen zu Beweisen zu wechseln. Sie kombiniert Anwendungstelemetrie und Statussignale auf Host-Ebene, damit Kundenteams und Adobe Probleme aus einer gemeinsamen betrieblichen Sicht untersuchen können.
 
 ## Whitepaper zu Observability Insights
 
-[Whitepaper zu Observability Insights herunterladen](v2-assets/Observability_Insights_Overview.pdf)
+[Whitepaper zu Observability Insights herunterladen](v2-assets/Observability_Insights_Overview1.pdf)
 
 ## Warum verwenden Teams Observability Insights? {#why-teams-use-observability-insights}
 
@@ -57,8 +57,8 @@ Da Adobe die Plattformeinrichtung und -instrumentation verwaltet, können Sie si
 Als Teil von AEM Managed Services erhalten Sie:
 
 - **Dediziertes Observability Insights-Konto** - von Adobe Managed Services bereitgestellt und überwacht, mit schreibgeschütztem Zugriff für Ihr Team.
-- **Deep AEM-Transaktionsüberwachung** - Der APM-Agent von Observability Insights verfolgt aussagekräftige Transaktionen bis hin zu Methodenaufrufen (einschließlich Zeilennummern), externen Abhängigkeiten und Repository-Vorgängen.
-- **Ansicht „Einheitliche Anwendungen und Hosts** - Kombinieren Sie Anwendungen und Metriken auf Host-Ebene, um die Leistung ganzheitlich zu optimieren.
+- **Deep AEM-Transaktionsüberwachung** - Der Observability Insights APM-Agent verfolgt aussagekräftige Transaktionen bis hin zu Methodenaufrufen (einschließlich Zeilennummern), externen Abhängigkeiten und Repository-Vorgängen.
+- **Ansicht „Einheitliche Anwendungen und Hosts“** — Kombinieren Sie Anwendungen und Metriken auf Host-Ebene, um die Leistung ganzheitlich zu optimieren.
 
 ## Für wen diese Dokumentation gedacht ist {#who-this-documentation-is-for}
 
@@ -71,22 +71,22 @@ Diese Dokumentation richtet sich in erster Linie an:
 
 ## Was Adobe mit Observability Insights überwacht {#what-we-monitor}
 
-Adobe überwacht die AEM **Autoren** und **Veröffentlichungs**-Ebenen mit dem Observability Insights APM Java-Plug-in. Alle gehosteten Server in Ihrer Topologie werden mit dem Observability Insights Infrastructure Agent überwacht. Die benutzerdefinierte Überwachung von APM und Infrastruktur ist sowohl in Nicht-Produktions- als auch in Produktionsumgebungen von Managed Services aktiviert.
+Adobe überwacht die AEM-**Autoren-** und **Veröffentlichungs-**-Ebenen mit dem Observability Insights APM Java-Plug-in. Alle gehosteten Server in Ihrer Topologie werden mit dem Observability Insights Infrastructure Agent überwacht. Die benutzerdefinierte Überwachung von APM und Infrastruktur ist sowohl in Nicht-Produktions- als auch in Produktionsumgebungen von Managed Services aktiviert.
 
-![Abbildung mit Observability Insights-APM- und Infrastrukturüberwachung auf AEM-Autoren-, Veröffentlichungs- und gehosteten Servern](v2-assets/login-screen.png)
+![Diagramm mit Observability Insights-APM- und Infrastrukturüberwachung auf AEM-Autoren-, Veröffentlichungs- und gehosteten Servern](v2-assets/login-screen.png)
 
 ### Anwendungen in Ihrem Konto {#applications-in-your-account}
 
 Ihr Observability Insights-Konto ist mit einem einzigen Adobe-Masterkonto verknüpft und kann Daten von mehreren Programmen empfangen, darunter:
 
-- Eine APM-Anwendung für die **Author**-Ebene pro AEM Managed Services-Umgebung
-- Eine APM-Anwendung für die **Veröffentlichungs**-Ebene pro AEM Managed Services-Umgebung
+- Eine APM-Anwendung für die **Autoren-**-Ebene pro AEM Managed Services-Umgebung
+- Eine APM-Anwendung für die Veröffentlichungsebene **1&rbrace; pro AEM Managed Services-Umgebung**
 
-Jede Anwendung verfügt über einen eigenen Lizenzschlüssel. Alle Topologien in Ihrem Managed Services-Vertragsbericht in einem Observability Insights-Konto zusammengefasst. APM- und Infrastrukturmetriken und -ereignisse werden bis zu **30 Tage lang**.
+Jede Anwendung verfügt über einen eigenen Lizenzschlüssel. Alle Topologien in Ihrem Managed Services-Vertragsbericht in einem Observability Insights-Konto zusammengefasst. APM- und Infrastrukturmetriken und -ereignisse werden für bis zu **30 Tage** aufbewahrt.
 
 ## Zugriff auf Ihr Konto {#access}
 
-Die Überwachungsdaten werden in einem Observability Insights-Konto zusammengefasst, das von Adobe bereitgestellt und verwaltet wird. Kundenbenutzer erhalten **schreibgeschützten Zugriff** auf APM- und Infrastrukturdaten, die von den Agenten erfasst werden. Adobe Managed Services behält Kontoeigentum und administrative Kontrolle.
+Die Überwachungsdaten werden in einem Observability Insights-Konto zusammengefasst, das von Adobe bereitgestellt und verwaltet wird. Kundenbenutzer erhalten **Nur-Lese-Zugriff** auf APM- und Infrastrukturdaten, die von den Agenten erfasst werden. Adobe Managed Services behält Kontoeigentum und administrative Kontrolle.
 
 ### Voraussetzungen {#access-prerequisites}
 
@@ -97,6 +97,6 @@ Bevor Sie sich anmelden können, bestätigen Sie Folgendes:
 
 >[!NOTE]
 >
-> **Zugriff erhalten:** Zugriff auf Observability Insights erfordert die Bereitstellung von Adobe IMS. Wenden Sie sich an Ihren Customer Success Engineer (CSE), um den Benutzerzugriff für Ihr Unternehmen bereitzustellen und zu verwalten.
+> **Zugriff erhalten:** Der Zugriff auf Observability Insights erfordert die Bereitstellung von Adobe IMS. Wenden Sie sich an Ihren Customer Success Engineer (CSE), um den Benutzerzugriff für Ihr Unternehmen bereitzustellen und zu verwalten.
 
-Nachdem der CSE das Konto bereitgestellt hat, melden Sie sich unter &quot;[.adobecqms.net“ &#x200B;](https://insights.adobecqms.net). Diese URL ist für alle AEM Managed Services-Kunden identisch. Die Umgebungen und Dashboards Ihres Unternehmens werden auf Ihr bereitgestelltes Konto angewendet.
+Nachdem der CSE das Konto bereitgestellt hat, melden Sie sich unter [insights.adobecqms.net](https://insights.adobecqms.net) an. Diese URL ist für alle AEM Managed Services-Kunden identisch. Die Umgebungen und Dashboards Ihres Unternehmens werden auf Ihr bereitgestelltes Konto angewendet.
