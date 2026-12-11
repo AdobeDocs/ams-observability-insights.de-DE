@@ -11,7 +11,7 @@ ht-degree: 1%
 
 In diesem Tutorial werden die Funktionen und Entitäten behandelt, die für tiefer gehende Untersuchungen sorgen: Variabilität, Wachstum, „Worst Example“-Suchen, Anteil an der Gesamtsumme, Transaktionszusammensetzung und beliebige OpenTelemetry-Metriken.
 
-### Messen der Konsistenz mit `stddev`
+### Konsistenz messen mit `stddev`
 
 Zwei Vorgänge können einen Durchschnitt gemeinsam haben und sich dennoch sehr unterschiedlich verhalten. Die Standardabweichung gibt an, wie stark die Latenz variiert:
 
@@ -21,7 +21,7 @@ SELECT count(*) AS requests, average(duration) AS avgMs, stddev(duration) AS std
 
 Eine Standardabweichung, die größer ist als der Durchschnitt, verweist auf einen Vorgang mit gelegentlich sehr langsamen Anforderungen. Als Nächstes schauen Sie sich die p99 an.
 
-### Fleckenwachstum mit `derivative`
+### Spotwachstum mit `derivative`
 
 `derivative(attr)` Gibt die Änderung des Attributs-Durchschnitts zwischen Buckets pro Sekunde zurück. Es ist nützlich, um eine kletternde Anzeige zu erkennen, wie z. B. Heap-Nutzung vor einem Leck:
 
@@ -29,27 +29,27 @@ Eine Standardabweichung, die größer ist als der Durchschnitt, verweist auf ein
 SELECT derivative(value) AS heapMBPerSec FROM JvmHeapUsed FACET host TIMESERIES 5 minutes
 ```
 
-Eine anhaltend positive Linie bedeutet Wachstum. Negative Werte bedeuten, dass die Anzeige fällt (z. B. nach der automatischen Bereinigung). Wie `rate` braucht `derivative` `TIMESERIES` und muss das einzige Aggregat sein.
+Eine anhaltend positive Linie bedeutet Wachstum. Negative Werte bedeuten, dass die Anzeige fällt (z. B. nach der automatischen Bereinigung). Wie `rate` benötigt `derivative` `TIMESERIES` und muss das einzige Aggregat sein.
 
-### Finden Sie das schlechteste Beispiel mit Rang `latest`
+### Finde das schlechteste Beispiel mit Rang `latest`
 
-Das zweite Argument von `latest` und `earliest` ändert sich in „Zuletzt verwendet“ in „Von diesem Attribut am höchsten“. `latest(traceId, duration)` gibt die Ablaufverfolgungs-ID der langsamsten Anfrage zurück, sodass Sie sie in die Ablaufverfolgungssuche einfügen können:
+Das zweite Argument von `latest` und `earliest` ändert „Zuletzt verwendet“ in „Von diesem Attribut am höchsten“. `latest(traceId, duration)` gibt die Ablaufverfolgungs-ID der langsamsten Anfrage zurück, sodass Sie sie in die Ablaufverfolgungssuche einfügen können:
 
 ```sql
 SELECT count(*) AS requests, max(duration) AS slowestMs, latest(traceId, duration) AS slowestTrace, latest(urlPath, duration) AS slowestPath FROM Transaction FACET name ORDER BY slowestMs DESC LIMIT 15
 ```
 
-Verwenden Sie `earliest(traceId, duration)` , um das schnellste Beispiel zum Vergleich abzurufen.
+Verwenden Sie `earliest(traceId, duration)`, um das schnellste Beispiel für den Vergleich abzurufen.
 
-### Finden Sie heraus, wo die Zeit `percentOfTotal`
+### Finden Sie heraus, wo die Zeit hingeht mit `percentOfTotal`
 
-`percentOfTotal(attr)` zeigt den Anteil jeder Gruppe an der Gesamtzahl an. Angewendet auf `duration` zeigt es an, welche Vorgänge die meiste Serverzeit verbrauchen. Dies ist oft nützlicher als die Frage, welche Vorgänge am langsamsten sind:
+`percentOfTotal(attr)` Zeigt den Anteil jeder Gruppe an der Gesamtzahl an. Angewendet auf `duration`, zeigt es an, welche Vorgänge die meiste Serverzeit verbrauchen. Dies ist oft nützlicher als die Frage, welche Vorgänge am langsamsten sind:
 
 ```sql
 SELECT count(*) AS requests, sum(duration) AS totalMs, percentOfTotal(duration) AS shareOfServerTime FROM Transaction FACET name LIMIT 15
 ```
 
-`percentOfTotal` können nicht mit `TIMESERIES` kombiniert werden.
+`percentOfTotal` kann nicht mit `TIMESERIES` kombiniert werden.
 
 ### Transaktionen mit `SpanBreakdown` aufschlüsseln
 
@@ -67,7 +67,7 @@ SELECT average(avgDurationMs) AS avgMs FROM SpanBreakdown FACET segment TIMESERI
 
 >[!NOTE]
 >
-> `avgDurationMs` wird nicht automatisch mit einer Einheit getaggt. Setzen Sie das Widget **Einheit** auf `ms`.
+> `avgDurationMs` wird nicht automatisch mit einer Einheit getaggt. Widget **Einheit** auf `ms` festlegen.
 
 ### Erkennen und Abfragen beliebiger Metriken
 
@@ -87,7 +87,7 @@ Fragen Sie dann eine beliebige Metrik nach Namen ab. Beispielsweise wird JVM-Arb
 SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used' FACET host, pool LIMIT 50
 ```
 
-Um anzuzeigen, **span-Attribute** für jeden Service aufgefüllt werden, zählen Sie nicht leere Werte:
+Um anzuzeigen, welche **span-Attribute** für jeden Service ausgefüllt sind, zählen Sie nicht leere Werte:
 
 ```sql
 SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (WHERE db.system != '') AS dbCalls, count(*) FILTER (WHERE peer.service != '') AS withPeer, count(*) FILTER (WHERE error.type != '') AS withErrorType FROM Span FACET service LIMIT 50
@@ -95,7 +95,7 @@ SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (W
 
 >[!TIP]
 >
-> Wenn eine kuratierte Entität vorhanden ist (z. B. `CpuUtilization`), sollten Sie sie gegenüber `MetricGauge` bevorzugen. Es wendet den richtigen Filter und die richtige Einheitenkonvertierung an und kann rollup-beschleunigt werden.
+> Wenn eine kuratierte Entität vorhanden ist (z. B. `CpuUtilization`), sollten Sie sie `MetricGauge` vorziehen. Es wendet den richtigen Filter und die richtige Einheitenkonvertierung an und kann rollup-beschleunigt werden.
 
 ### Auswählen der richtigen Ablaufverfolgungsentität
 
@@ -126,7 +126,7 @@ Mit NRQL können Sie ein Aggregat mit einer Unterabfrage aggregieren, z. B. „d
 | Fügen Sie einen Wert pro Gruppe ein und ordnen Sie dann die Gruppen ein | `FACET group` + `ORDER BY alias` + `LIMIT` |
 | Ein Verhältnis von zwei Aggregaten | [Formel-Widget](tutorial-3.md#combine-queries-with-formula-widgets) |
 | Ein Wert pro Host, dann der „schlechteste Host“ | `FACET host ORDER BY alias DESC LIMIT 1` |
-| Ein Durchschnittswert pro Host im Zeitverlauf | `FACET host TIMESERIES AUTO` und lesen Sie die Serie |
+| Ein Durchschnittswert pro Host im Zeitverlauf | `FACET host TIMESERIES AUTO`, und lesen Sie die Reihe |
 
 Beispiel: der schlechteste Host von p95:
 
